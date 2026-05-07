@@ -1,0 +1,275 @@
+SALESFORCE PRACTICAL 3
+
+AIM:
+To design and implement a Salesforce application using Apex programming for performing insert, update, and delete operations on student records.
+
+---
+
+THEORY:
+
+Salesforce is a cloud-based Customer Relationship Management (CRM) platform used for managing business data, customer records, and cloud applications. It provides a scalable and secure environment for application development without maintaining physical infrastructure. 
+
+Salesforce follows the Software as a Service (SaaS) model and supports application development using Apex programming language. Apex is a strongly typed, object-oriented language similar to Java that runs on Salesforce servers and is used for implementing custom business logic. 
+
+In this practical, a custom object named “Student” is created and Apex code is implemented to perform CRUD operations:
+
+* Create (Insert)
+* Read
+* Update
+* Delete
+
+Key Concepts:
+
+1. Salesforce:
+   Cloud-based CRM platform.
+
+2. Apex:
+   Programming language used in Salesforce.
+
+3. Custom Object:
+   User-defined database table.
+
+4. Field:
+   Attribute or column inside object.
+
+5. Record:
+   Actual stored data.
+
+6. SOQL:
+   Salesforce Object Query Language used to fetch records.
+
+---
+
+ADVANTAGES:
+
+* Cloud-based platform
+* High scalability
+* Secure data storage
+* Rapid application development
+* Supports automation and custom logic
+
+---
+
+LIMITATIONS:
+
+* Requires internet connection
+* Learning curve for beginners
+* Limited customization in free version
+* Advanced features may require licensing
+
+---
+
+REQUIREMENTS:
+
+* Salesforce Trailhead Playground
+* Internet Connection
+* Web Browser
+
+---
+
+IMPLEMENTATION STEPS:
+
+1. Open Salesforce Trailhead Playground
+2. Login using Salesforce credentials
+3. Click Settings Icon (⚙)
+4. Open Setup
+5. Open Object Manager
+6. Click Create → Custom Object
+
+---
+
+CREATE CUSTOM OBJECT:
+
+* Label: Student
+* Plural Label: Students
+* Record Name: Student Name
+
+Click Save.
+
+---
+
+CREATE CUSTOM TAB:
+
+1. Go to Setup → Tabs
+2. Click New Custom Object Tab
+3. Select Student Object
+4. Select Tab Style
+5. Save
+
+---
+
+CREATE FIELDS:
+
+Go to:
+Student Object → Fields & Relationships → New
+
+Create the following fields:
+
+1. Roll Number
+
+   * Data Type: Number
+
+2. Email
+
+   * Data Type: Email
+
+3. Course
+
+   * Data Type: Text
+
+4. Phone
+
+   * Data Type: Phone
+
+5. Address
+
+   * Data Type: Text Area
+
+Save all fields.
+
+---
+
+CREATE APEX CLASS:
+
+1. Open Setup
+2. Search Apex Classes
+3. Click Apex Classes
+4. Click New
+5. Write Apex Code
+6. Save Class as:
+   StudentController
+
+---
+
+APEX CODE:
+
+```java id="tk0l2v"
+public class StudentController {
+
+    // INSERT RECORD
+    public static void createStudent(
+        String name,
+        Integer rollNo,
+        String email,
+        String course
+    ) {
+
+        Student__c s = new Student__c();
+
+        s.Name = name;
+        s.Roll_Number__c = rollNo;
+        s.Email__c = email;
+        s.Course__c = course;
+
+        insert s;
+    }
+
+    // UPDATE RECORD
+    public static void updateStudent(
+        Id studentId,
+        String name,
+        Integer rollNo
+    ) {
+
+        Student__c s = [
+            SELECT Id, Name, Roll_Number__c
+            FROM Student__c
+            WHERE Id = :studentId
+            LIMIT 1
+        ];
+
+        s.Name = name;
+        s.Roll_Number__c = rollNo;
+
+        update s;
+    }
+
+    // DELETE RECORD
+    public static void deleteStudent(Id studentId) {
+
+        Student__c s = [
+            SELECT Id
+            FROM Student__c
+            WHERE Id = :studentId
+            LIMIT 1
+        ];
+
+        delete s;
+    }
+}
+```
+
+---
+
+EXECUTE APEX CODE:
+
+1. Open Developer Console
+2. Click Debug → Open Execute Anonymous Window
+
+---
+
+INSERT RECORD:
+
+```java id="wg0e0t"
+StudentController.createStudent(
+    'Ayush',
+    101,
+    'test@gmail.com',
+    'Computer Engineering'
+);
+```
+
+Click Execute.
+
+---
+
+VIEW INSERTED RECORD:
+
+1. Open App Launcher (9 dots)
+2. Search Students
+3. Open Students Tab
+4. Verify inserted record
+
+---
+
+UPDATE RECORD:
+
+Copy Record ID from Student record.
+
+Execute:
+
+```java id="wwdh9m"
+StudentController.updateStudent(
+    'RECORD_ID',
+    'Ayush Updated',
+    102
+);
+```
+
+Click Execute.
+
+---
+
+DELETE RECORD:
+
+```java id="j7yjlwm"
+StudentController.deleteStudent(
+    'RECORD_ID'
+);
+```
+
+Click Execute.
+
+---
+
+OUTPUT:
+
+* Student record inserted successfully
+* Student record updated successfully
+* Student record deleted successfully
+
+---
+
+RESULT:
+
+Successfully designed and implemented a Salesforce application using Apex programming. CRUD operations such as insert, update, and delete were performed successfully on student records using Salesforce cloud platform. 

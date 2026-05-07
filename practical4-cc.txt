@@ -1,0 +1,202 @@
+STUDENT MANAGEMENT SYSTEM USING SALESFORCE CLOUD
+
+AIM:
+To design and develop a Student Management System using Salesforce Cloud.
+
+---
+
+THEORY:
+
+Salesforce is a cloud-based Customer Relationship Management (CRM) platform that provides tools for application development, data management, and automation. It allows developers to create scalable and secure cloud applications without maintaining physical infrastructure. 
+
+Salesforce follows the Software as a Service (SaaS) model and also provides Platform as a Service (PaaS) capabilities for custom application development using tools such as Apex, Visualforce, and Lightning Components. 
+
+In this practical, a Student Management System is developed using Salesforce Cloud to store, manage, and retrieve student records efficiently.
+
+Key Concepts:
+
+1. Salesforce Cloud:
+   Cloud platform for application development and CRM.
+
+2. CRM:
+   Customer Relationship Management system.
+
+3. Custom Object:
+   User-defined database table.
+
+4. Field:
+   Attributes of records.
+
+5. Record:
+   Actual stored student data.
+
+6. Lightning App:
+   Custom application containing tabs and features.
+
+7. App Launcher:
+   Used to open and switch between applications.
+
+---
+
+ADVANTAGES:
+
+* Cloud-based platform
+* High scalability
+* Secure data storage
+* Easy application development
+* Access from anywhere
+* Supports automation
+
+---
+
+LIMITATIONS:
+
+* Requires internet connection
+* Limited customization in free version
+* Learning curve for beginners
+* Advanced features may require licensing
+
+---
+
+REQUIREMENTS:
+
+* Salesforce Trailhead Playground
+* Internet Connection
+* Web Browser
+
+---
+
+IMPLEMENTATION STEPS:
+
+1. Open Salesforce Trailhead Playground
+2. Login using Salesforce credentials
+3. Click Settings Icon (⚙)
+4. Open Setup
+5. Open Object Manager
+6. Click Create → Custom Object
+
+---
+
+CREATE CUSTOM OBJECT:
+
+* Label: Student
+* Plural Label: Students
+* Record Name: Student Name
+
+Click Save.
+
+---
+
+CREATE FIELDS:
+
+Go to:
+Student Object → Fields & Relationships → New
+
+Create the following fields:
+
+1. Roll Number
+
+   * Data Type: Number
+
+2. Email
+
+   * Data Type: Email
+
+3. Course
+
+   * Data Type: Text
+
+4. Phone
+
+   * Data Type: Phone
+
+5. Address
+
+   * Data Type: Text Area
+
+Save all fields.
+
+---
+
+CREATE CUSTOM TAB:
+
+1. Go to Setup → Tabs
+2. Click New Custom Object Tab
+3. Select Student Object
+4. Select Tab Style
+5. Save
+
+---
+
+CREATE LIGHTNING APPLICATION:
+
+1. Go to Setup
+2. Open App Manager
+3. Click New Lightning App
+
+Configure:
+
+* App Name: Student Management System
+
+Click Next.
+
+---
+
+ADD NAVIGATION ITEMS:
+
+1. Search for Students
+2. Move Students to Selected Items
+3. Click Next
+
+---
+
+ASSIGN USER PROFILE:
+
+1. Select System Administrator
+2. Move to Selected Profiles
+3. Click Save & Finish
+
+---
+
+LAUNCH APPLICATION:
+
+1. Open App Launcher (9 dots)
+2. Search:
+   Student Management System
+3. Open Application
+
+---
+
+ADD STUDENT RECORD:
+
+1. Open Students Tab
+2. Click New
+3. Enter Student Details:
+
+   * Student Name
+   * Roll Number
+   * Email
+   * Course
+   * Phone
+   * Address
+4. Click Save
+
+---
+
+VIEW STORED RECORDS:
+
+1. Open Students Tab
+2. View saved student records
+3. Verify all data stored correctly
+
+---
+
+OUTPUT:
+
+Student Management System application created successfully and student records stored successfully in Salesforce Cloud.
+
+---
+
+RESULT:
+
+Successfully designed and developed a Student Management System using Salesforce Cloud. The application allows users to store, manage, and retrieve student data efficiently using a cloud-based interface. 

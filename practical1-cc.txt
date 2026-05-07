@@ -1,0 +1,80 @@
+AWS EC2 PRACTICAL
+
+AIM:
+To create an AWS EC2 instance and host a web page using Apache Web Server.
+
+THEORY:
+Amazon EC2 (Elastic Compute Cloud) is a web service provided by AWS that allows users to create and manage virtual servers called instances in the cloud. It provides scalable computing capacity and follows the Infrastructure as a Service (IaaS) model.
+
+EC2 instances can be used for:
+* hosting websites
+* application deployment
+* testing and development
+* cloud storage and computing
+
+In this practical, an EC2 instance is launched and configured with Apache Web Server to host a simple web page.
+
+Key Concepts:
+1. EC2 Instance:
+   A virtual machine running on AWS cloud infrastructure.
+
+2. AMI (Amazon Machine Image):
+   A template containing operating system and software configuration used to launch EC2 instances.
+
+3. Security Group:
+   Acts as a virtual firewall controlling inbound and outbound traffic.
+
+4. Apache Web Server:
+   A software used to host and serve web pages over HTTP.
+
+5. SSH:
+   Secure Shell protocol used to remotely access cloud servers.
+
+REQUIREMENTS:
+* AWS Account
+* Internet Connection
+* Web Browser
+
+STEPS:
+1. Login to AWS Management Console
+2. Open EC2 Dashboard
+3. Click Launch Instance
+4. Configure:
+
+   * Name: Cloud-Practical
+   * AMI: Amazon Linux / Ubuntu
+   * Instance Type: t2.micro
+5. Create/Select Key Pair
+6. Configure Security Group:
+
+   * Allow SSH (22)
+   * Allow HTTP (80)
+7. Launch Instance
+8. Connect using EC2 Instance Connect
+
+COMMANDS:
+For Amazon Linux:
+sudo yum update -y
+sudo yum install httpd -y
+sudo systemctl start httpd
+sudo systemctl enable httpd
+sudo systemctl status httpd
+cd /var/www/html
+sudo nano index.html
+
+
+Inside index.html write:
+<h1>AWS EC2 Practical Successful</h1>
+
+Save:
+* CTRL + O → Enter
+* CTRL + X
+
+OUTPUT:
+The web page is successfully hosted on AWS EC2 instance and can be accessed using the Public IPv4 address in browser.
+
+Example:
+http://Public-IP
+
+RESULT:
+Successfully created and configured an AWS EC2 instance and hosted a web page using Apache Web Server.
